@@ -8,12 +8,6 @@ This project analyzes the California housing dataset, performs exploratory data 
 
 The goal is to understand how housing attributes relate to population and to build a regression model that estimates population from the available features.
 
-## Dataset
-
-Dataset source: placeholder to be documented by the project owner.
-
-The standardized data input path is `data/raw/california_housing_train.csv`.
-
 ## Technologies Used
 
 - Python
@@ -28,12 +22,8 @@ The standardized data input path is `data/raw/california_housing_train.csv`.
 
 ## Project Structure
 
-- `data/raw/` stores the source dataset.
-- `data/processed/` is reserved for cleaned or derived datasets.
-- `notebooks/` contains the analysis notebook.
-- `src/` contains the reusable training script.
-- `models/` stores the trained model and scaler artifacts.
-- `images/` stores project visuals used in documentation.
+- `data/images/` stores project visuals used in documentation.
+- `notebooks/` contains the analysis notebook & contains the reusable training script.
 - `WEBSITE/` contains the Gradio application entrypoint.
 
 ## Workflow
