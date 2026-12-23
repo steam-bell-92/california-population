@@ -12,8 +12,8 @@ from sklearn.preprocessing import RobustScaler
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = PROJECT_ROOT / "data" / "raw" / "california_housing_train.csv"
-BROWSER_MODEL_PATH = PROJECT_ROOT / "WEBSITE" / "model.json"
+DATA_PATH = PROJECT_ROOT / "data" / "california_housing_train.csv"
+BROWSER_MODEL_PATH = PROJECT_ROOT / "web" / "model.json"
 
 class CaliforniaHousingPipeline:
     def __init__(self):
