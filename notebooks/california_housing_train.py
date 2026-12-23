@@ -1,7 +1,6 @@
 from pathlib import Path
-import zipfile
+import json
 
-import joblib
 import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
@@ -14,18 +13,14 @@ from sklearn.preprocessing import RobustScaler
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = PROJECT_ROOT / "data" / "raw" / "california_housing_train.csv"
-MODEL_PATH = PROJECT_ROOT / "models" / "model.joblib"
-SCALER_PATH = PROJECT_ROOT / "models" / "scaler.joblib"
-REQUIREMENTS_PATH = PROJECT_ROOT / "requirements.txt"
+BROWSER_MODEL_PATH = PROJECT_ROOT / "WEBSITE" / "model.json"
 
 class CaliforniaHousingPipeline:
-    def __init__(self, model_path=MODEL_PATH, scaler_path=SCALER_PATH):
+    def __init__(self):
         self.data = None
         self.df_clean = None
         self.model = LinearRegression()
         self.scaler = RobustScaler()
-        self.model_path = model_path
-        self.scaler_path = scaler_path
         self.X_train = None
         self.X_test = None
         self.y_train = None
@@ -134,18 +129,20 @@ class CaliforniaHousingPipeline:
         
         return r2
 
-    def save_artifacts(self, zip_name="California_app.zip"):
-        """Saves model, scaler, and creates the deployment zip."""
-        self.model_path.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self.model, self.model_path)
-        joblib.dump(self.scaler, self.scaler_path)
-        
-        with zipfile.ZipFile(zip_name, "w") as zipf:
-            zipf.write(self.model_path, arcname=self.model_path.name)
-            zipf.write(self.scaler_path, arcname=self.scaler_path.name)
-            zipf.write(REQUIREMENTS_PATH, arcname=REQUIREMENTS_PATH.name)
-            
-        print(f"Artifacts saved and zipped to {zip_name}")
+    def save_browser_model(self):
+        """Exports the trained model parameters for browser inference."""
+        browser_model = {
+            "features": self.X_train.columns.tolist(),
+            "center": self.scaler.center_.tolist(),
+            "scale": self.scaler.scale_.tolist(),
+            "coefficients": self.model.coef_.tolist(),
+            "intercept": float(self.model.intercept_),
+        }
+        BROWSER_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with BROWSER_MODEL_PATH.open("w", encoding="utf-8") as model_file:
+            json.dump(browser_model, model_file, indent=2)
+
+        print(f"Browser model saved to {BROWSER_MODEL_PATH}")
 
 # --- Usage ---
 if __name__ == "__main__":
@@ -173,4 +170,4 @@ if __name__ == "__main__":
 
         pipeline.prepare_model_data(target_col='population')
         pipeline.train_and_evaluate()
-        pipeline.save_artifacts()
+        pipeline.save_browser_model()

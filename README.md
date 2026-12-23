@@ -1,49 +1,12 @@
-# California Housing Population Prediction
+# California Population Predictor
 
-## Overview
+A small HTML/CSS/JavaScript website that runs the trained linear regression model in the browser.
 
-This project analyzes the California housing dataset, performs exploratory data analysis, and trains a linear regression model to predict population from housing-related features.
+## Run
 
-## Problem Statement
+1. Put `california_housing_train.csv` in `data/raw/`.
+2. Install dependencies: `python -m pip install -r requirements.txt`.
+3. Train and export the model: `python notebooks\california_housing_train.py`.
+4. Start the site: `python -m http.server 8000 --directory WEBSITE`, then open `http://localhost:8000`.
 
-The goal is to understand how housing attributes relate to population and to build a regression model that estimates population from the available features.
-
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Plotly
-- Scikit-learn
-- Joblib
-- Gradio
-
-## Project Structure
-
-- `data/images/` stores project visuals used in documentation.
-- `notebooks/` contains the analysis notebook & contains the reusable training script.
-- `WEBSITE/` contains the Gradio application entrypoint.
-
-## Workflow
-
-1. Load the housing dataset from a configurable local path.
-2. Perform exploratory data analysis and feature inspection.
-3. Create the engineered `room/household` feature.
-4. Remove outliers using the existing IQR-based workflow.
-5. Split the data, scale features with `RobustScaler`, and train a `LinearRegression` model.
-6. Evaluate the model with test-set R² and 10-fold cross-validation.
-7. Save the trained artifacts for the Gradio app.
-
-## Results
-
-- Test R² score: approximately 0.8698
-- Mean 10-fold cross-validation R²: approximately 0.8503
-
-## Future Improvements
-
-- Document the dataset source in this README.
-- Add a reproducible data download or preparation step.
-- Expand evaluation with residual analysis and error diagnostics.
-- Add automated checks for the training and inference pipeline.
+Training saves the browser-ready model to `WEBSITE/model.json`.

@@ -1,5 +1,3 @@
-gradio
-joblib
 matplotlib
 numpy
 pandas
